@@ -18,8 +18,13 @@
   %>"
 >
   <%= yield %>
-  <td>
-    <button class="button is-small is-borderless" data-controller="print" data-print-url-value="<%= url_for(action: 'pdf', id: model.id) %>" data-action="print#doPrint">
+  <td data-tr-actions-target="td">
+    <button
+      class="button is-small is-borderless"
+      data-controller="print"
+      data-print-url-value="<%= url_for(action: 'pdf', id: model.id) %>"
+      data-action="print#doPrint"
+    >
       <%= svg_tag 'print' %>
     </button>
   </td>
