@@ -34,9 +34,9 @@ module Ship
 
       before_validation :init_code, if: -> { code.blank? }
       before_validation :init_box_host, if: -> { organ_id.present? && organ_id_changed? }
-      after_save :increment_boxes_count, if: -> { organ_id.present? && saved_change_to_organ_id? }
-      after_save :decrement_boxes_count, if: -> { organ_id.blank? && saved_change_to_organ_id? }
-      after_destroy :decrement_boxes_count
+      #after_save :increment_boxes_count, if: -> { organ_id.present? && saved_change_to_organ_id? }
+      #after_save :decrement_boxes_count, if: -> { organ_id.blank? && saved_change_to_organ_id? }
+      #after_destroy :decrement_boxes_count
     end
 
     def init_code

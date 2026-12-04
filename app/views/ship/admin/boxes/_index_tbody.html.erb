@@ -4,14 +4,14 @@
   <span class="tag"><%= model.status_i18n %></span>
 </td>
 <td>
-  <% if model.rented %>
+  <% if model.status_born? %>
     <%= svg_tag 'check', class: 'icon is-small text-success' %>
   <% else %>
     <%= svg_tag 'xmark', class: 'icon is-small text-danger' %>
   <% end %>
 </td>
 <td>
-  <p><%= model.held_organ&.name %></p>
+  <p><%= model.organ&.name %></p>
 </td>
 <td><p class="text-info"><%= model.held_user&.name %></p></td>
 <td><time data-controller="time"><%= model.created_at.to_fs(:iso8601) %></time></td>
