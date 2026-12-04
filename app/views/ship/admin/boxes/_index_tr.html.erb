@@ -1,0 +1,15 @@
+<%=
+  tr_tag(
+    model,
+    {
+      href: url_for(controller: 'box_logs', box_id: model.id),
+      icon: 'clock-rotate-left',
+      title: t('.box_logs.index.title')
+    },
+    {
+      href: url_for(controller: 'rents', box_id: model.id),
+      icon: 'hand-holding',
+      title: t('.rents.index.title')
+    }
+  ) { yield }
+%>
