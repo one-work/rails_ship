@@ -15,8 +15,3 @@
 </td>
 <td><p class="text-info"><%= model.held_user&.name %></p></td>
 <td><time data-controller="time"><%= model.created_at.to_fs(:iso8601) %></time></td>
-<td>
-  <button class="button is-small is-borderless" data-controller="print" data-print-url-value="<%= url_for(action: 'pdf', id: model.id) %>" data-action="print#doPrint">
-    <%= svg_tag 'print' %>
-  </button>
-</td>

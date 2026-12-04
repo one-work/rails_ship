@@ -1,15 +1,25 @@
-<%=
-  tr_tag(
-    model,
-    {
-      href: url_for(controller: 'box_logs', box_id: model.id),
-      icon: 'clock-rotate-left',
-      title: t('.box_logs.index.title')
-    },
-    {
-      href: url_for(controller: 'rents', box_id: model.id),
-      icon: 'hand-holding',
-      title: t('.rents.index.title')
-    }
-  ) { yield }
-%>
+<tr
+  id="tr_<%= model.id %>"
+  data-controller="show tr-actions"
+  data-tr-actions-data-value="<%=
+    tr_actions(
+      {
+        href: url_for(controller: 'box_logs', box_id: model.id),
+        icon: 'clock-rotate-left',
+        title: t('.box_logs.index.title')
+      },
+      {
+        href: url_for(controller: 'rents', box_id: model.id),
+        icon: 'hand-holding',
+        title: t('.rents.index.title')
+      }
+    )
+  %>"
+>
+  <% yield %>
+  <td>
+    <button class="button is-small is-borderless" data-controller="print" data-print-url-value="<%= url_for(action: 'pdf', id: model.id) %>" data-action="print#doPrint">
+      <%= svg_tag 'print' %>
+    </button>
+  </td>
+</tr>

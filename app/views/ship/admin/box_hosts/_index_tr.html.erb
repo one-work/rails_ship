@@ -1,0 +1,21 @@
+<%=
+  tr_tag(
+    model,
+    {
+      href: url_for(controller: 'box_proxy_sells', box_host_id: model.id),
+      title: t('.box_proxy_sells.index.title'),
+      icon: 'gavel'
+    },
+    {
+      href: url_for(controller: 'box_proxy_buys', box_host_id: model.id),
+      title: t('.box_proxy_buys.index.title'),
+      icon: 'handshake-simple'
+    },
+    {
+      href: url_for(controller: 'box_holds', box_host_id: model.id),
+      title: t('.box_holds.index.title'),
+      icon: 'hand-holding'
+    },
+    icons: ['show', 'edit']
+  ) { yield }
+%>
