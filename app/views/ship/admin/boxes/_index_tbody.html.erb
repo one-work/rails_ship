@@ -10,8 +10,4 @@
     <%= svg_tag 'xmark', class: 'icon is-small text-danger' %>
   <% end %>
 </td>
-<td>
-  <p><%= model.organ&.name %></p>
-</td>
-<td><p class="text-info"><%= model.held_user&.name %></p></td>
 <td><time data-controller="time"><%= model.created_at.to_fs(:iso8601) %></time></td>
